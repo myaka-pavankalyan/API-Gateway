@@ -1,0 +1,15 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: employee-service
+              uri: lb://employee-service
+              predicates:
+                - Path=/api/employees/**
+
+            - id: department-service
+              uri: lb://department-service
+              predicates:
+                - Path=/api/departments/**
